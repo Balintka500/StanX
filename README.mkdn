@@ -1,36 +1,57 @@
-LineageOS
-===========
+StanX OS
+=========
+
+A friendly Android-based phone OS distribution built on top of the
+LineageOS platform manifests in this repository.
 
 Getting started
 ---------------
 
-To get started with Android/LineageOS, you'll need to get familiar with [Source Control Tools](https://source.android.com/setup/develop).
+To initialize your local source tree for **StanX OS**, run:
 
-To initialize your local repository using the LineageOS trees, use a command like this:
-```
-repo init -u https://github.com/LineageOS/android.git -b lineage-23.2 --git-lfs
-```
-Then to sync up:
-```
+```bash
+repo init -u https://github.com/StanXOS/android_manifest.git -b stanx-1.0 --git-lfs
 repo sync
 ```
-Please see the [LineageOS Wiki](https://wiki.lineageos.org/) for building instructions, by device.
 
+Then include the StanX customizations:
 
-Submitting patches
-------------------
-Patches are always welcome! Please submit your patches via LineageOS Gerrit!
+```bash
+cp snippets/stanx.xml .repo/local_manifests/stanx.xml
+repo sync
+```
 
-Simply follow our guide on [how to submit patches](https://wiki.lineageos.org/submitting-patch-howto.html).
+Build overview
+--------------
 
-To view the status of your and others' patches, visit [LineageOS Gerrit Code Review](https://review.lineageos.org/).
+1. Set up your Android build environment dependencies.
+2. Source environment setup:
+   ```bash
+   source build/envsetup.sh
+   ```
+3. Pick a target and build:
+   ```bash
+   lunch lineage_<device>-userdebug
+   m bacon
+   ```
 
+Project goals
+-------------
 
-Buildbot
---------
+- **Clean UX**: keep defaults simple and polished.
+- **Performance-first**: tune common phone workflows.
+- **User trust**: ship sensible privacy and security defaults.
+- **Community-driven**: keep changes easy to review and extend.
 
-All supported devices are built weekly and periodically as changes are committed to ensure the source trees remain buildable.
+Repository layout
+-----------------
 
-You can view the current build statuses at [LineageOS Buildkite](https://buildkite.com/lineageos).
+- `default.xml`: base upstream Android + LineageOS projects.
+- `snippets/lineage.xml`: existing LineageOS additions.
+- `snippets/stanx.xml`: StanX-specific add-ons and branding overlays.
 
-Builds produced weekly by the buildbot can be downloaded from [LineageOS downloads](https://download.lineageos.org/).
+Contributing
+------------
+
+Patches are welcome. Please open pull requests with a clear description of
+what changed and why.

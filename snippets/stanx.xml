@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <!-- StanX OS customizations -->
+  <project path="vendor/stanx" name="StanXOS/android_vendor_stanx" revision="stanx-1.0" />
+  <project path="packages/apps/StanXLauncher" name="StanXOS/android_packages_apps_StanXLauncher" revision="stanx-1.0" />
+  <project path="packages/apps/StanXSettings" name="StanXOS/android_packages_apps_StanXSettings" revision="stanx-1.0" />
+  <project path="packages/overlays/StanX" name="StanXOS/android_packages_overlays_StanX" revision="stanx-1.0" />
+
+</manifest>
